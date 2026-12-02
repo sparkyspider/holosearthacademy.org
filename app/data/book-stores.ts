@@ -18,18 +18,17 @@ function domainOf(url: string): string {
 /**
  * One link per store, in the order of the data file.
  *
- * Rule: the Kindle link when the store has its own Kindle link; the paperback
- * link when the Kindle link is absent or belongs to another store. A Kindle
- * link "belongs to another store" when it points at a different Amazon site
- * from the store's own paperback link (Belgium, Ireland, Poland, Sweden).
- * Stores with no Amazon site of their own (South Africa, Anywhere else) use
- * amazon.com for both, so they take the Kindle link.
+ * Rule (Mark, 2026-12-02: "This must be an error. We must be linking to the
+ * wrong one!" and "If that is the case, we should default to the Paperback."):
+ * use the store's paperback link whenever the data holds one for that store;
+ * fall back to the Kindle link only where the paperback is null (Brazil,
+ * India, Mexico). `format` follows the link actually chosen, so the click
+ * counter and GA4 report the true edition.
  */
 export const bookStores: BookStoreLink[] = marketplaces.stores.map((s) => {
   const kindle = s.kindle as string | null
   const paperback = s.paperback as string | null
-  const kindleIsForeign = !!(kindle && paperback && domainOf(kindle) !== domainOf(paperback))
-  const usePaperback = !!paperback && (!kindle || kindleIsForeign)
+  const usePaperback = !!paperback
   const url = (usePaperback ? paperback : kindle) as string
   return {
     key: s.key,
