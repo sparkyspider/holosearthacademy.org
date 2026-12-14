@@ -64,6 +64,15 @@ const email = computed(() => {
   return cleanEmail(new URLSearchParams(initialSearch).get('email') || '')
 })
 
+// The email campaign key from the link (e.g. philip-mirkin). Optional; the
+// handler validates it and stores NULL for anything it does not accept.
+const key = computed(() => {
+  const q = route.query.key
+  const fromRoute = ((Array.isArray(q) ? q[0] : q) || '').trim()
+  if (fromRoute) return fromRoute
+  return (new URLSearchParams(initialSearch).get('key') || '').trim()
+})
+
 // Only judge "no email" once the client has taken over the prerendered page.
 const ready = ref(false)
 onMounted(() => { ready.value = true })
@@ -80,7 +89,7 @@ async function handleUnsubscribe() {
     const res = await fetch(LAMBDA_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ action: 'unsubscribe', email: email.value }),
+      body: JSON.stringify({ action: 'unsubscribe', email: email.value, ...(key.value ? { key: key.value } : {}) }),
     })
     success.value = res.ok
   } catch {

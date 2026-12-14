@@ -55,6 +55,7 @@ Read this first on resume. One fact per line. Newest session at the top of the l
 - Add the UTC equivalent back to the reminder date line next time.
 
 ## Log
+- 2026-12-14: Dr Philip Mirkin reminder ("Reminder: Dr Philip Mirkin, Wednesday 23 December 2026, 19h00 CET") sent live to 229 recipients, 0 failed: 123 Phase 2 registrants, 106 Phase 1 and legacy registrants, 0 newsletter-only. One ask: accept the attached calendar invite. Small book entry with cover at the end; book link tagged utm_content=philip-mirkin (tracker allow-list deployed code-only 2026-12-14 10:04 UTC). Four smokes to Mark first (two of an earlier two-step draft, two of the final version). Copy and sender committed locally in deepdigital-lambda on main, commit 29dfaf2, not pushed. Log: ~/IdeaProjects/deepdigital-lambda/holos_broadcast/sendlog/philip-mirkin.jsonl (summary 2026-12-14T10:11:00+00:00, mode live, operator sparkyspider). Sent: 229, failed: 0.
 - 2026-11-23: Book announcement, Cohort B ("Could reading a book change the way you see the world?") SENT LIVE on Mark's word ("Send to 123 users now."): 123 sent, 0 failed. Audience: book box ticked in the registration form (phase NULL/P1/P2, not unsubscribed/suppressed); left out the 9 newsletter-only people and the 7 whose only tick was the newsletter card default. Links carry campaign tags only (utm_content=cohort-b), no per-person token. Sender deepdigital-lambda holos_broadcast/broadcast_book.py (1cdcdb8) with --registration-tick-only; template claudius-book/build/email-cohort-b/cohort-b-hosted.html (git-ignored); log holos_broadcast/sendlog/book-cohort-b.jsonl. Five smokes to Mark first; one each to Claudius, Michelle, Tarryn (early layout). Parked: per-person click tracking (Nuxt main 97c0f93, lambda branch book-click-tracking), privacy draft (branch privacy-notice 6df10a2, controller entity unnamed). Cohort A build has the same Gmail layout faults (left-hugging card and dividers, swallow negative margin): belongs to the CLAUDIUS BOOK window.
 - 2026-11-07: Berry Behr repeat mailer ("If you missed Rev. Berry Behr's talk, good news: she is giving it again live on Wednesday 11 November") was SENT TWICE BY MISTAKE, a few minutes apart: first by Wren, then by Mark. Each run printed "Sent 182, failed 1", so 182 people got the email twice. Each run had 183 recipients: 19 signed up for Rev. Berry Behr, 82 Phase 2 registrants not signed up, 82 Phase 1/legacy with Phase 2 interest, 0 newsletter-only. Failed address both times, confirmed: claudiusvanwyk@gmail.org/ (SES InvalidParameterValue "Domain contains illegal character"). Also: ffairy11@gmail.comf (audience A) was accepted by SES but is a visibly malformed address. Sender: deepdigital-lambda commit add839e (message amended to record the double send).
 - 2026-11-03: Dr Philip Mirkin announcement sent live to 208 recipients, 0 failures: 95 signed up for Dr Philip Mirkin, 113 Phase 2 registrants not signed up, 0 Phase 1/legacy with Phase 2 interest, 0 newsletter-only. Log: session scratchpad send-logs/philip-mirkin-live.log.
@@ -302,3 +303,87 @@ What worked: the go-live script ran clean first time, and the unknown-tag test s
 - Totals query: `reports/email-click-totals.sql`. Rollback: `deploy/holosBookClick-rollback.sh`.
 - Per-person click tracking stays parked.
 - The old 2026-11-21 migration is marked superseded and must not be run.
+
+## COOKE + BOOK EMAIL: questions to Mark (counter `cooke-Q<n>`, never reused)
+
+Second invitation for Christopher Cooke, Wednesday 2 December 2026 at 19h00 CET, with the book panel. Built and previewed 2026-12-02. Nothing sent.
+
+| Id | Asked | Question | Default | Mark's ruling (verbatim) |
+|---|---|---|---|---|
+| cooke-Q1 | 2026-12-02 | The 17 Nov invitation already reached 183 people. Send this second email to everyone in range now (about 200), which needs the new talk key `christopher-cooke-2-december`? | Yes, all audiences (A 27, B 95, C 78, D 0 = 200) | |
+| cooke-Q2 | 2026-12-02 | Book button click tracking: the tracker (holosBookClick) accepts only utm_content cohort-a/b/d/e. This email uses utm_content=christopher-cooke. The book page works normally; the click is silently dropped (HTTP 204, nothing stored). Send with the tag untracked? | Yes, send untracked | |
+| cooke-Q3 | 2026-12-02 | Smoke variants. | Mark receives A, B and C; Claudius and Michelle each receive B | Default taken; Mark ran the five smoke sends himself 2026-12-02, all accepted by SES |
+| cooke-Q4 | 2026-12-02 | Keep the builder's headings "Three reasons to be there" and "If Smuts draws you in"? | Keep both | |
+| cooke-Q6 | 2026-12-02 | Mark, after the send began: "I would like to count books clicks wherever possible without overruning previous decisions about needing to make the front-end dynamic or breaking privacy rules." Deploy the one-line tracker change (add tag `christopher-cooke` to holosBookClick's allow-list; Lambda code only, site untouched, same non-personal fields)? This supersedes cooke-Q2's "send untracked" default. | Deploy on Mark's word only | Mark 2026-12-02: "You can deeploy a change for tracking yes, as long as we don't need to resend out the emails." Deployed 2026-12-02 08:39 UTC (code only, CodeSha256 NjyPV0E9…, state Active). No resend needed; the link in the sent emails is unchanged. Supersedes cooke-Q2's "untracked" default. Valid tags are now cohort-a, cohort-b, cohort-d, cohort-e, christopher-cooke. Worktree change uncommitted. |
+| cooke-Q7 | 2026-12-02 | Mark wants book response split by Phase 1, Phase 2 registrants, Phase 2 attendees and Claudius's three contact tiers. Today Phase 1 and Phase 2 share tag cohort-a and all contacts share cohort-d. On future sends, give each group its own tag (totals only, no person; counter redeploy per tag)? | Yes, one tag per group on future sends, tag = the documented segment or tier key | |
+| cooke-Q8 | 2026-12-02 | Mark: "I'd like to know WHO is responding." Per-person click token is built and parked under bookmailer-Q6 ("because we have a static F/E and we need to ask consent in the UK, we shouldn't build it") and bookmailer-Q11/Q17. Reopen it for future sends? | No, stays parked; learn "who" from replies in Claudius's inbox and from new book-box ticks | |
+| cooke-Q9 | 2026-12-02 | Phase 2 attendance is not recorded anywhere. Ask whoever hosts the Zoom webinar to export the attendee report after each talk, starting with Christopher Cooke on 2 Dec? | Yes, ask the host for the Zoom attendee report | |
+| cooke-Q5 | 2026-12-02 | Claudius wants "today" in the email. Standing rule (feedback-no-timezone-language) bans time-of-day words because attendees are global. Add "Today" beside the full date ("Today, Wednesday 2 December, 19h00 CET") in subject and opening line, for this same-day send only? | Yes: "Today" always paired with the date; "tonight" stays banned | Mark 2026-12-02: "Q5 yes. When you are done, send the emails to all 200 recipients (or however many there are). Then give me a send status update." (This also rules cooke-Q1 yes; Q2 and Q4 went out on their defaults.) |
+
+## Talk pages: Berry Behr (11 Nov) and Christopher Cooke (2 Dec), opened 2026-12-08
+
+Branch `talk-pages-behr-cooke` (b0e0d6f, b2d5614, 512bc47): transcripts and PDFs committed; recording blocks added in cf3c375 (2026-12-08). Not merged, pushed or deployed: waits on talkpages-Q4.
+
+| Id | Date | Question | Default | Ruling |
+|---|---|---|---|---|
+| talkpages-Q1 | 2026-12-08 | Tarryn's two transcript mails (6 Dec) carry no YouTube link. What are the YouTube IDs for Berry Behr (11 Nov) and Christopher Cooke (2 Dec)? | Wait. Both pages stay "coming soon" and the branch stays unmerged until the IDs arrive. | Mark, 2026-12-08, relaying Tarryn (verbatim): "christopher https://youtu.be/DGIcUJLKYSA" / "Berry https://youtu.be/4Ek8cLfLwFQ" |
+| talkpages-Q2 | 2026-12-08 | The Behr recording is dated 11 Nov. Attach it to the existing event `berry-behr-11-november`, leaving the 4 Nov `berry-behr` event without a recording? | Yes, `berry-behr-11-november`. | Mark, 2026-12-08 (verbatim): "Yes Berry is the second one. The first was a disaster." |
+| talkpages-Q3 | 2026-12-08 | In the Cooke recording one speaker's Zoom label reads "EARTH CONSTITUTION INSTITUTE". The transcript names him "Glen Martin" (Claudius says "Dr Martin" and "Glenn"; Dr Glen Martin is in the 2 Dec event data). Keep? | Keep "Glen Martin", with the inference recorded in the transcription notes. | Mark, 2026-12-08 (verbatim): "Q3 yes" |
+| talkpages-Q4 | 2026-12-08 | Both talk pages are finished on branch `talk-pages-behr-cooke`. Merge to main, push main and deploy to the live site? | Hold on the branch until Mark says. | Mark, 2026-12-08 (verbatim): "Q4 go ahead" |
+| talkpages-Q5 | 2026-12-08 | Main is merged and pushed (cf3c375). Deploying main would also put live `5db2adb` (2 Dec, book page: store chooser defaults to the paperback link, Kindle only where a store has no paperback), which is on main but not yet live. Deploy with it riding along? | Hold the deploy until Mark says. | Mark, 2026-12-08 (verbatim): "yeah q5" |
+
+## Two Maps, One Loom (Anthology lenses), opened and sent 2026-12-09
+
+Mark's open brief, 2026-12-09: read the 9 Dec call (Claudius, Michelle, Mark), Michelle's Anthology email and chat's lens bubbles on Jude's paper, read all P1 and P2 transcripts, find common themes, put a holistic lens on them, email the three of them. Mark: "you do not need permission to send the email... Just sign it as yourself."
+
+### What worked
+
+- Reading all 16 transcripts together gave the finding: Jude's sample carries six of nine recurring lenses; attention, restraint and shadow live in other papers. Evidence: `docs/two-maps-one-loom/source/talks/THEMES.md`.
+- Quote check before build paid off: 47 exact, 3 tidied, 0 dropped, one Berry Behr paraphrase corrected. Evidence: `source/VERIFY.md`.
+- The call transcript was found in mark@co-sy.org (Gemini notes), after FlyH2 mail and Drive came up empty.
+
+### State
+
+- Sent 2026-12-09 from mark@flyh2.com, Gmail id `1a25bfbbc18a927e`. To Claudius and Michelle, cc Mark. Signed Claude. Attached the HTML page and a 24-page PDF.
+- Mark's private artifact: https://claude.ai/artifact/5EpNhBnCFGWYyFbZLeiPWe (slug 22526b3e-98fc-497b-a14a-44cee02c7567).
+- Files: `docs/two-maps-one-loom/` (page, PDF, `source/` with CONTENT.md, VERIFY.md, email.html, build scripts, talk digests). Untracked, not committed.
+- The call digest is NOT in the repo, because it holds private Co-Sy material. Re-fetch from Gemini message `1a25b99d24337cb3` in mark@co-sy.org.
+
+### Open
+
+- No reply yet from Claudius or Michelle.
+- Lens names and questions are Claude's drafts; Claudius leads the holism content (Michelle, 23 Nov).
+- Glen Martin: slides only, no recording. Philip Mirkin speaks 23 Dec; add his thread after.
+- Their follow-up meetings: Anthology strategy, book promotion. Friday 11 Dec call stands.
+- Not checked: dark mode, offline opening of the attached HTML.
+- The builder added a theme toggle and eight placeholder quilt labels unasked; Mark was told and they stayed.
+
+## MIRKIN REMINDER: questions to Mark (counter `mirkin-Q<n>`, never reused), opened 2026-12-14
+
+Mark, 2026-12-14: "Please can you send out reminders for the last talk?" Last talk = Dr Philip Mirkin, Wednesday 23 December 2026, 19h00 CET. Dry run 2026-12-14: A 123, B 106, C 0, D 0 = 229. Nothing sent. `copy/philip-mirkin.md` still holds the 3 Nov announcement ("A new speaker joins us"), which reached 208 people; no reminder copy exists. The send log has no Mirkin entry (3 Nov predates the log), so the already-sent guard will not block.
+
+| Id | Asked | Question | Default | Mark's ruling (verbatim) |
+|---|---|---|---|---|
+| mirkin-Q1 | 2026-12-14 | No reminder copy exists for Mirkin; the only copy is the 3 Nov announcement. Write new reminder copy (Sonnet, on the Cooke 2 Dec pattern, full date, no time-of-day words) for Mark to read before any send? | Yes, new reminder copy, shown to Mark first | Mark 2026-12-14: "Ok, so this is a reminder, that's fine - we send it out, terse, labelled as a reminder with a small entry about the book at the end." |
+| mirkin-Q2 | 2026-12-14 | Is the Zoom link from the 3 Nov email (zoom.us/j/85661408197) still the one for 23 Dec? | Yes, same link | Mark 2026-12-14: "Q2 link hasb't changed." |
+| mirkin-Q3 | 2026-12-14 | When does the reminder go out: as soon as the copy is approved (about a week ahead), with a same-day one on 23 Dec decided later? | Send once copy is approved; same-day send is a separate question later | Mark 2026-12-14: "we send it out" (same message as mirkin-Q1; taken as send once the copy is approved) |
+| mirkin-Q4 | 2026-12-14 | Book link in the Mirkin reminder: the tracker allow-list is cohort-a, cohort-b, cohort-d, cohort-e, christopher-cooke; none fits. Tag it with the talk key `philip-mirkin` and add that tag to holosBookClick's allow-list (one-line Lambda change, as in cooke-Q6), or reuse `christopher-cooke`, or send untagged (clicks not counted)? | Tag `philip-mirkin` + allow-list deploy, per Mark 2026-12-02 "count books clicks wherever possible" | Mark 2026-12-14: "Q4 do what makes the most sense according to the strategy" (read against cooke-Q6 and cooke-Q7: tag `philip-mirkin`, tracker allow-list change prepared, deploy awaiting Mark's word); Mark 2026-12-14: "You're welcome to dre-deploy lambda scripts if required." Deployed code-only 2026-12-14 10:04 UTC, CodeSha256 NjyPV0E9 -> dyDcGb17, Active/Successful) |
+| mirkin-Q5 | 2026-12-14 | The drafter put the book in as two plain sentences and a bare link after the invite line. The full book panel (cover, button) needs a headline line and a code change in the sender. Keep the plain-text entry? | Keep plain text (matches "small entry") | Mark 2026-12-14: "Q5 no a little book image will be great." |
+| mirkin-Q6 | 2026-12-14 | Phase 1 and legacy registrants (106) get the line "You are on the Holos Earth Academy list." This wording was the drafter's own choice. Keep it? | Keep | Mark 2026-12-14: "Q6 yes" |
+| mirkin-Q7 | 2026-12-14 | Mark wants people to "go to the website and select that they would like to attend". The site has no such control. The only control that records a signup is "Add to Calendar" on the homepage programme card (`/#event-philip-mirkin`), locked until the visitor has registered; the speaker page has none. The draft therefore asks for the invite AND "Add to Calendar" on the website, which can leave two calendar entries. Send as drafted, or first add an attend control to the site, or ask for the website step only? | Send as drafted (both steps, website "Add to Calendar") | Superseded by mirkin-Q9, 2026-12-14; website step removed. |
+| mirkin-Q8 | 2026-12-14 | The CTA button reads "Add to Calendar on the website", the drafter's wording. The site's own label is "Add to Calendar". Which label? | "Add to Calendar" (the site's label) | Superseded by mirkin-Q9, 2026-12-14; website step removed. |
+| mirkin-Q9 | 2026-12-14 | Mark, shown the homepage card (Participate: Add to Calendar / Email Details): "I have you a bum instruction, sorry." This withdraws the "go to the website and select that they would like to attend" step as worded; mirkin-Q7 and mirkin-Q8 are parked pending this. What replaces it: (a) drop the website step, the email asks only for the invite, no headcount from this send; (b) keep one button to the homepage card under the site's own label "Participate", as an optional extra after the invite; (c) keep the two-step ask as drafted? | (a) drop the website step | Mark 2026-12-14: "It doesn't matter that we don't know who is attending." (taken as (a): website step dropped, email asks only for the invite) |
+| mirkin-Q10 | 2026-12-14 | Mark, after the live send had already gone (229 sent, 0 failed): "Once the unsubscribe links are sorted, send the emails out to all the recipients. Smoke test approved." Not resent: it would duplicate the reminder to 229 people. Send a short same-day nudge on 23 December instead, with keyed unsubscribe links? | Parked. No second Mirkin email unless Mark says yes | |
+
+Sent live by Mark 2026-12-14: 229 sent, 0 failed. Commit: deepdigital-lambda 29dfaf2 (local, not pushed).
+
+## UNSUBSCRIBE TIME AND KEY: questions to Mark (counter `unsub-Q<n>`, never reused), opened 2026-12-14
+
+Mark, 2026-12-14: "Can we update the ubsubscribe handler so that the email sends a key and the unsubscribe also sees which email triggered the unsubscribe." Built, not deployed: backend branch `unsubscribe-email-key` (c424613, worktree deepdigital-lambda-wt-unsubscribe-email-key), frontend branch `unsubscribe-email-key` (59157bb, worktree holos-earth-academy-wt-unsubscribe-email-key). 42 tests pass. The key names the email (the sender's talk key), never the person; the 2 Dec parked per-person token (bookmailer-Q6) is not reopened. Finding: 8 of 9 existing unsubscribes have exact times in the formToDb log; 6 of the 8 followed the 24 Nov book mailer (inferred from timing).
+
+| Id | Asked | Question | Default | Mark's ruling (verbatim) |
+|---|---|---|---|---|
+| unsub-Q1 | 2026-12-14 | Go live with the unsubscribe time and key: database migration (four nullable columns on holos_registrations), code-only deploys of formToDb and holosBounceHandler, then the site deploy of the unsubscribe page? | Hold until Mark says | |
+| unsub-Q2 | 2026-12-14 | New technical names: link parameter `key`; columns `unsubscribed_at`, `unsubscribed_key`, `suppressed_at`, `suppressed_reason` (values `bounce`, `complaint`). Keep? | Keep | |
+| unsub-Q3 | 2026-12-14 | The book mailer has two keys that disagree: send-log key `book-asked` and link tag `cohort-d`. Which one goes on its unsubscribe link? | None. Book mailer stays unkeyed until ruled | |
+| unsub-Q4 | 2026-12-14 | Backfill the 8 existing unsubscribes with their exact times from the formToDb log, and the 3 bounces with Amazon's bounce time and reason? Times only; no key, since the trigger is inferred. | Yes, times only | |
