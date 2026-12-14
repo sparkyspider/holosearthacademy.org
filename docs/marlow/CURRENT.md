@@ -376,3 +376,14 @@ Mark, 2026-12-14: "Please can you send out reminders for the last talk?" Last ta
 | mirkin-Q10 | 2026-12-14 | Mark, after the live send had already gone (229 sent, 0 failed): "Once the unsubscribe links are sorted, send the emails out to all the recipients. Smoke test approved." Not resent: it would duplicate the reminder to 229 people. Send a short same-day nudge on 23 December instead, with keyed unsubscribe links? | Parked. No second Mirkin email unless Mark says yes | |
 
 Sent live by Mark 2026-12-14: 229 sent, 0 failed. Commit: deepdigital-lambda 29dfaf2 (local, not pushed).
+
+## UNSUBSCRIBE TIME AND KEY: questions to Mark (counter `unsub-Q<n>`, never reused), opened 2026-12-14
+
+Mark, 2026-12-14: "Can we update the ubsubscribe handler so that the email sends a key and the unsubscribe also sees which email triggered the unsubscribe." Built, not deployed: backend branch `unsubscribe-email-key` (c424613, worktree deepdigital-lambda-wt-unsubscribe-email-key), frontend branch `unsubscribe-email-key` (59157bb, worktree holos-earth-academy-wt-unsubscribe-email-key). 42 tests pass. The key names the email (the sender's talk key), never the person; the 2 Dec parked per-person token (bookmailer-Q6) is not reopened. Finding: 8 of 9 existing unsubscribes have exact times in the formToDb log; 6 of the 8 followed the 24 Nov book mailer (inferred from timing).
+
+| Id | Asked | Question | Default | Mark's ruling (verbatim) |
+|---|---|---|---|---|
+| unsub-Q1 | 2026-12-14 | Go live with the unsubscribe time and key: database migration (four nullable columns on holos_registrations), code-only deploys of formToDb and holosBounceHandler, then the site deploy of the unsubscribe page? | Hold until Mark says | |
+| unsub-Q2 | 2026-12-14 | New technical names: link parameter `key`; columns `unsubscribed_at`, `unsubscribed_key`, `suppressed_at`, `suppressed_reason` (values `bounce`, `complaint`). Keep? | Keep | |
+| unsub-Q3 | 2026-12-14 | The book mailer has two keys that disagree: send-log key `book-asked` and link tag `cohort-d`. Which one goes on its unsubscribe link? | None. Book mailer stays unkeyed until ruled | |
+| unsub-Q4 | 2026-12-14 | Backfill the 8 existing unsubscribes with their exact times from the formToDb log, and the 3 bounces with Amazon's bounce time and reason? Times only; no key, since the trigger is inferred. | Yes, times only | |
