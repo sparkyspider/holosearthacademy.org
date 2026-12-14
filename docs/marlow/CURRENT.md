@@ -383,7 +383,9 @@ Mark, 2026-12-14: "Can we update the ubsubscribe handler so that the email sends
 
 | Id | Asked | Question | Default | Mark's ruling (verbatim) |
 |---|---|---|---|---|
-| unsub-Q1 | 2026-12-14 | Go live with the unsubscribe time and key: database migration (four nullable columns on holos_registrations), code-only deploys of formToDb and holosBounceHandler, then the site deploy of the unsubscribe page? | Hold until Mark says | |
-| unsub-Q2 | 2026-12-14 | New technical names: link parameter `key`; columns `unsubscribed_at`, `unsubscribed_key`, `suppressed_at`, `suppressed_reason` (values `bounce`, `complaint`). Keep? | Keep | |
+| unsub-Q1 | 2026-12-14 | Go live with the unsubscribe time and key: database migration (four nullable columns on holos_registrations), code-only deploys of formToDb and holosBounceHandler, then the site deploy of the unsubscribe page? | Hold until Mark says | Mark 2026-12-14: "Q1 ok". Live 2026-12-14 (UTC): migration shortly before 11:08, formToDb 11:08 (CodeSha256 kWywfG7G to 8QFA+8fJ), holosBounceHandler 11:09 (oe7oJqdF to 1HKEDPGv), site deploy Amplify job 92 succeeded, commit 762b965 on `deploy`. |
+| unsub-Q2 | 2026-12-14 | New technical names: link parameter `key`; columns `unsubscribed_at`, `unsubscribed_key`, `suppressed_at`, `suppressed_reason` (values `bounce`, `complaint`). Keep? | Keep | Mark 2026-12-14: "Q2 ok" (names kept: `key`, `unsubscribed_at`, `unsubscribed_key`, `suppressed_at`, `suppressed_reason`) |
 | unsub-Q3 | 2026-12-14 | The book mailer has two keys that disagree: send-log key `book-asked` and link tag `cohort-d`. Which one goes on its unsubscribe link? | None. Book mailer stays unkeyed until ruled | |
 | unsub-Q4 | 2026-12-14 | Backfill the 8 existing unsubscribes with their exact times from the formToDb log, and the 3 bounces with Amazon's bounce time and reason? Times only; no key, since the trigger is inferred. | Yes, times only | |
+
+Rollback artefacts (live zips, CodeSha256, architecture, LastModified of both Lambdas before this change): /private/tmp/claude-501/s/260831878472/scratchpad/unsub/rollback/
